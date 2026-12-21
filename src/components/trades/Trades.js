@@ -97,7 +97,7 @@ export default function Trades() {
                                     }
                                     const curr = item.account_id.curr
                                     const open = formatDate(item.open_time)
-                                    const close = formatDate(item.close_time)
+                                    const close = item.close_time && formatDate(item.close_time) || '-'
                                     let cls, sign = '';
                                     if (item.pnl > 0) {
                                         cls = 'text-success'

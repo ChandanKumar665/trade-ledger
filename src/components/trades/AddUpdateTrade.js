@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import { toast } from "react-toastify";
 import { create, update } from "../../services/trade";
+import { getTxnId } from "../utils/utils";
 
 export default function AddUpdateTrade(props) {
     const { setSync, edit, view, account_id, id, symbol, order_type, desc, open_time,
@@ -36,6 +37,7 @@ export default function AddUpdateTrade(props) {
     }
     const createTrade = async () => {
         const payload = {
+            "txnid": getTxnId(),
             "symbol": data.symbol,
             "order_type": data.order_type,
             "desc": data.desc,

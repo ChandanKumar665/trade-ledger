@@ -53,7 +53,7 @@ export default function Dashboard(props) {
         let totalLosingPnl = 0;
         const total = res?.data?.length || 0
         let currentBal = 0;
-        total && res?.data?.map((item, i) => {
+        res?.data?.map((item, i) => {
             const days = formatDate2(item.open_time).date
             if (item.pnl > 0) {
                 win += 1
@@ -92,12 +92,13 @@ export default function Dashboard(props) {
             setStatData(prev => ({ ...prev, currentBal: prev?.currentBal + selectedAccount?.initial_cap }))
             setChartData(prev => ({ ...prev, datasets: [{ ...prev.datasets[0], data: [...prev.datasets[0].data].map(item => item + selectedAccount?.initial_cap) }] }))
         } else {
+            console.log('else')
             setStatData(prev => ({ ...prev, currentBal: prev?.currentBal - selectedAccount?.initial_cap }))
             setChartData(prev => ({ ...prev, datasets: [{ ...prev.datasets[0], data: [...prev.datasets[0].data].map(item => item - selectedAccount?.initial_cap) }] }))
-
         }
-
     }, [isInitialBalIncluded, selectedAccId]);
+    console.log(isInitialBalIncluded)
+    console.log('selectedAccount', selectedAccount)
     return <>
         {
             accountList.length < 1 ?

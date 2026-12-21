@@ -1,10 +1,9 @@
 import { NavLink } from "react-router-dom";
-import { protectedRoutes } from "../../routes";
-// import "./navbar.css";
-import "./navbarHb.css"
+import { protectedPaths } from "../../routes";
+import "./navbarHb.css";
 
 export default function SideNav({ sidebarOpen, closeSidebar }) {
-    const userNav = protectedRoutes;
+    const userNav = protectedPaths;
     return (
         <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
             <nav className="sidebar-menu">

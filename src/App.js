@@ -5,12 +5,12 @@ import PublicRoute from './PublicRoute';
 import "./chartConfig";
 import ProtectedLayout from './layout/ProtectedLayout';
 import PublicLayout from './layout/PublicLayout';
-import { common, protectedRoutes, publicRoutes, underConstruction } from './routes';
+import { common, protectedPaths, publicPaths, underConstruction } from './routes';
 
 function App() {
   let pubRoutes, dashboardRoutes = [];
-  pubRoutes = [...publicRoutes, ...common];
-  dashboardRoutes = [...protectedRoutes, ...common];
+  pubRoutes = [...publicPaths, ...common];
+  dashboardRoutes = [...protectedPaths, ...common];
   return (
     <BrowserRouter >
       <Routes>
