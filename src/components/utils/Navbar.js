@@ -2,7 +2,7 @@
 import { useEffect } from 'react';
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from '../../hooks/useAuth';
-import { publicRoutes } from '../../routes';
+import { publicPaths } from '../../routes';
 import { logoutUser } from '../../services/auth';
 import "./navbar.css";
 
@@ -10,7 +10,7 @@ export default function Navbar(props) {
     const { user, logout, updateSelectedAccount, selectedAccId, accountList } = useAuth();
     const navigate = useNavigate();
 
-    const finalNav = publicRoutes
+    const finalNav = publicPaths
 
     const handleLogout = async () => {
         const res = await logoutUser();

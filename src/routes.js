@@ -13,7 +13,7 @@ import Profile from './components/profile/Profile'
 import Reports from './components/reports/Reports'
 import Trades from "./components/trades/Trades"
 
-export const publicRoutes = [
+export const publicPaths = [
     {
         name: 'Home',
         key: 'hm',
@@ -39,7 +39,7 @@ export const publicRoutes = [
         component: <Privacy />
     }
 ]
-export const protectedRoutes = [
+export const protectedPaths = [
     {
         name: 'Dashboard',
         key: 'dbh',

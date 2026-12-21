@@ -1,4 +1,5 @@
 import moment from "moment";
+import { v4 } from 'uuid';
 
 export function formattedCurrency(amount, curr) {
     const value = new Intl.NumberFormat('en-IN', {
@@ -6,6 +7,25 @@ export function formattedCurrency(amount, curr) {
         currency: curr
     }).format(amount);
     return value > 0 ? `${value}` : value;
+}
+const checksum = string => {
+    const nDigit = string.length
+    let sum = 0
+    let isSecond = true
+
+    for (let i = nDigit - 1; i >= 0; i--) {
+        let digit = string[i].charCodeAt() - '0'.charCodeAt()
+        if (isSecond) digit = digit * 2
+        if (digit > 9) digit = digit - 9
+        sum = sum + digit
+        isSecond = !isSecond
+    }
+    return sum === 0 ? '0' : (10 - (sum % 10)).toString()
+}
+export function getTxnId() {
+    const bsid = v4().split('-').join('')
+    const str = checksum(bsid)
+    return bsid + str
 }
 
 export function captialize(input) {

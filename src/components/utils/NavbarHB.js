@@ -1,16 +1,16 @@
-import "./navbarHb.css";
 import { useEffect } from 'react';
-import { NavLink, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from '../../hooks/useAuth';
-import { publicRoutes, protectedRoutes } from '../../routes';
+import { protectedPaths, publicPaths } from '../../routes';
 import { logoutUser } from '../../services/auth';
+import "./navbarHb.css";
 import { getFirstName } from './utils';
 
 export default function NavbarHB({ toggleSidebar, sidebarOpen }) {
     const { user, logout, updateSelectedAccount, selectedAccId, accountList } = useAuth();
     const navigate = useNavigate();
 
-    const finalNav = !user ? publicRoutes : protectedRoutes
+    const finalNav = !user ? publicPaths : protectedPaths
 
     const handleLogout = async () => {
         const res = await logoutUser();
